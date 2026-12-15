@@ -226,6 +226,17 @@ textarea{min-height:110px;resize:vertical}
 .door .acts .btn{border-radius:10px;min-height:42px;padding:8px}
 .door .chip{background:none;border:0;font:700 16px var(--body);color:var(--green);cursor:pointer;min-height:40px;text-decoration:underline;text-decoration-color:var(--gold-2);text-underline-offset:4px}
 .adoptWrap{margin-top:30px}
+.roomWhy{margin-top:26px;background:var(--sage);border-radius:20px;padding:18px 22px}
+.roomWhy summary{cursor:pointer;font-size:17px;list-style:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.roomWhy summary::-webkit-details-marker{display:none}
+.roomWhy summary b{color:var(--green)}
+.roomWhy summary span{color:var(--berry);font-weight:700;border-bottom:2px solid var(--gold-2)}
+.roomWhy[open] summary span{display:none}
+.whyBody h3{font-size:26px;margin:16px 0 8px}
+.whyBody p{margin:0 0 12px;font-size:16px}
+.whyBody ul{margin:0 0 12px;padding-left:20px;display:grid;gap:10px;font-size:16px}
+.whyThanks{font-family:var(--display);font-size:19px;color:var(--green)}
+.rlWhy{margin-top:16px;background:var(--sage);border:0}
 .amts{display:flex;flex-wrap:wrap;gap:8px}
 
 .rlHead{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:end}
@@ -338,6 +349,14 @@ footer b{color:#fff}
 <div><div class="eyebrow" id="rlEyebrow">Adopt a Room</div><h2 id="rlTitle" style="margin-top:8px">Room shopping list</h2><p class="sub" id="rlSub" style="margin-left:0"></p></div>
 <div class="rlStats"><div class="panel"><span class="label">Items bought</span><div class="big" id="rlBought">0</div><div class="bar"><i id="rlBar"></i></div></div><div class="panel"><span class="label">Delivered</span><div class="big" id="rlDel">0</div><div class="bar"><i id="rlDelBar"></i></div></div></div>
 </div>
+<div class="panel rlWhy whyBody"><h3 style="margin-top:0">Why we ask for specific items</h3><p>Every room at Rose of Sharon's is a shared home for residents who come to us from many different walks of life. To keep every room clean, safe and consistent, we ask that all room items come from our list.</p>
+<ul>
+<li><b>New items only.</b> Used bedding, furniture and fabric items can carry bedbugs and other pests without anyone knowing. Even one infested item can spread to other rooms and affect everyone who lives here. New, sealed items help us keep that risk out of our home.</li>
+<li><b>Protective bedding.</b> Our list includes mattress and pillow protectors made to block bedbugs and allergens. They protect each resident's health and help us keep rooms pest-free.</li>
+<li><b>Easy to clean and launder.</b> We choose bedding and decor that can be washed often and at high heat, so every room stays fresh and sanitary.</li>
+<li><b>One matching look.</b> Each room uses the same sage green, warm gold and ivory colors, so every resident gets the same quality and no room feels less cared for than another. It also gives our home a warm, peaceful feel that residents and families notice right away.</li>
+</ul>
+<p class="whyThanks">Thank you for helping us give every resident a room that's safe, clean and truly feels like home.</p></div>
 <div class="rlWho panel"><label class="field" style="margin:0"><span>Who's shopping? Your name or group</span><input id="rlWho" type="text" placeholder="Example: Sister Denise, House of God Church"></label><span class="note">Pick an item, buy it on Amazon or anywhere you like, then tap <b>Bought</b> so no one buys it twice.</span></div>
 <div class="rlList" id="rlList"></div>
 <div class="rlShip panel" id="rlShip"></div>
@@ -471,6 +490,14 @@ footer b{color:#fff}
 <div class="wrap">
 <div class="secHead"><h2>Adopt a Room</h2><p class="sub">Choose a room to sponsor or chip in toward its makeover. Each gift gives a resident fresh linens, a lamp, decor and a room that feels like home. Rooms 11 and 12 are our three-person rooms. Every fully adopted room gets a thank-you plaque on the door.</p></div>
 <div class="doors" id="doors"><span class="empty">Loading rooms…</span></div>
+<details class="roomWhy"><summary><b>To keep every room safe and pest-free, all room items must be new and come from our list.</b><span>Here's why →</span></summary><div class="whyBody"><h3>Why we ask for specific items</h3><p>Every room at Rose of Sharon's is a shared home for residents who come to us from many different walks of life. To keep every room clean, safe and consistent, we ask that all room items come from our list.</p>
+<ul>
+<li><b>New items only.</b> Used bedding, furniture and fabric items can carry bedbugs and other pests without anyone knowing. Even one infested item can spread to other rooms and affect everyone who lives here. New, sealed items help us keep that risk out of our home.</li>
+<li><b>Protective bedding.</b> Our list includes mattress and pillow protectors made to block bedbugs and allergens. They protect each resident's health and help us keep rooms pest-free.</li>
+<li><b>Easy to clean and launder.</b> We choose bedding and decor that can be washed often and at high heat, so every room stays fresh and sanitary.</li>
+<li><b>One matching look.</b> Each room uses the same sage green, warm gold and ivory colors, so every resident gets the same quality and no room feels less cared for than another. It also gives our home a warm, peaceful feel that residents and families notice right away.</li>
+</ul>
+<p class="whyThanks">Thank you for helping us give every resident a room that's safe, clean and truly feels like home.</p></div></details>
 <div class="grid two adoptWrap" style="align-items:start">
 <div class="panel grid" style="gap:14px">
 <div><span class="label">Rooms adopted</span><div class="big" id="roomsBig" style="margin-top:6px">0</div></div>
