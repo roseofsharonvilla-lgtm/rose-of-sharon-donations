@@ -85,6 +85,13 @@ textarea{min-height:110px;resize:vertical}
 .kickLine{margin-top:22px;font-size:clamp(16px,2vw,19px);font-weight:500;color:var(--kickInk);opacity:0;animation:rise 1.1s 1s forwards}
 .kickLine b{font-weight:700}
 .kickLine span{color:var(--gold);margin:0 10px}
+.count{margin:26px auto 0;display:flex;gap:12px;justify-content:center;opacity:0;animation:rise 1s 1.15s forwards}
+.count div{background:rgba(255,253,248,.82);border:1px solid rgba(201,150,47,.45);border-radius:16px;min-width:84px;padding:10px 8px 8px;box-shadow:0 10px 24px -18px rgba(120,80,10,.6)}
+.count b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(30px,4.4vw,44px);line-height:1;color:var(--green);font-variant-numeric:tabular-nums}
+.count span{display:block;margin-top:4px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.countCap{margin-top:10px;font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--kickEye);opacity:0;animation:rise 1s 1.2s forwards}
+.happy{margin-top:22px;font-family:var(--display);font-style:italic;font-size:clamp(26px,3.4vw,36px);color:var(--berry)}
+@media(max-width:520px){.count{gap:8px}.count div{min-width:68px}}
 .kickCta{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;opacity:0;animation:rise 1s 1.3s forwards}
 @keyframes rise{to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.kickYear,.kickTitle,.kickLine,.kickCta{animation:none;opacity:1;transform:none}html{scroll-behavior:auto}}
@@ -135,6 +142,16 @@ textarea{min-height:110px;resize:vertical}
 .partner b{display:block;font-family:var(--display);font-weight:400;font-size:21px;color:var(--green)}
 .partner span{font-size:14px;color:var(--muted)}
 .partner img{max-height:56px;width:auto;margin:0 auto 8px}
+.shout{margin-top:30px}
+.shoutHead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.shoutHead h3{font-size:30px}
+.shoutGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.shoutCard{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:12px;position:relative}
+.shoutCard:before{content:"\201C";position:absolute;top:-6px;left:16px;font-family:var(--display);font-size:72px;line-height:1;color:var(--gold-2)}
+.shoutCard p{margin:18px 0 0;font-family:var(--display);font-size:20px;line-height:1.4}
+.shoutCard b{font-size:15px;color:var(--green)}
+.shoutEmpty{border:2px dashed var(--line);border-radius:20px;padding:22px;color:var(--muted);text-align:center;font-size:16px}
+.shoutForm{margin-top:16px}
 .becomeSp{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;border:2px dashed var(--gold-2);border-radius:20px;padding:20px 24px;margin-top:22px}
 .becomeSp p{margin:0;font-size:17px;max-width:60ch}
 
@@ -285,6 +302,9 @@ footer b{color:#fff}
 <div class="kickYear" id="kYear">2027</div>
 <div class="kickTitle" id="kTitle">Giving Kickoff</div>
 <div class="kickLine" id="kLine"><b>100</b> stockings<span>•</span><b>12</b> rooms<span>•</span><b>365</b> notes of hope</div>
+<div class="count hidden" id="count" role="timer" aria-label="Countdown to 2027"><div><b id="cD">0</b><span>Days</span></div><div><b id="cH">00</b><span>Hours</span></div><div><b id="cM">00</b><span>Minutes</span></div><div><b id="cS">00</b><span>Seconds</span></div></div>
+<div class="countCap hidden" id="countCap">until we ring in 2027</div>
+<div class="happy hidden" id="happy">Happy New Year from all of us!</div>
 <div class="kickCta"><a class="btn" href="#ways">Ways to give</a><a class="btn ghost" href="#hope" style="background:rgba(255,255,255,.7)">Send a free note of hope</a></div>
 </div>
 </header>
@@ -353,6 +373,18 @@ footer b{color:#fff}
 <div class="secHead"><h2>Our corporate sponsors</h2><p class="sub">Thank you to the businesses, churches and groups who stand with our residents.</p></div>
 <div class="spot" id="spot"></div>
 <div class="partners" id="partners"></div>
+<div class="shout">
+<div class="shoutHead"><div><div class="eyebrow">Sponsor shout-outs</div><h3 style="margin-top:6px">Why our partners give</h3></div><button type="button" class="btn ghost sm" id="shoutOpen">Share why you give</button></div>
+<div class="shoutGrid" id="shoutGrid"><div class="shoutEmpty">Are you a sponsor? Be the first to share why you give, and invite others to join you.</div></div>
+<div class="panel shoutForm hidden" id="shoutForm">
+<div class="formBox">
+<div class="row"><label class="field"><span>Business, church or group</span><input id="shOrg" type="text" placeholder="Example: McKee Foods"></label><label class="field"><span>Your name and role</span><input id="shName" type="text" placeholder="Example: Lisa, Community Relations"></label></div>
+<label class="field"><span>Why do you give? Invite others to join you.</span><textarea id="shMsg" style="min-height:90px" placeholder="We adopted a room because every resident deserves a place that feels like home. Who's next?"></textarea></label>
+<div class="row"><button class="btn gold" id="shBtn">Post my shout-out</button><span class="note">We read every shout-out before it's posted.</span></div>
+<div id="shDone"></div>
+</div>
+</div>
+</div>
 <div class="becomeSp"><p><b>Become a sponsor.</b> Partner with us to fill stockings, adopt a room or support a community event. We'll thank you here and on social media.</p><a class="btn gold" id="sponsorBtn">Become a sponsor</a></div>
 </div>
 </section>
@@ -528,6 +560,9 @@ const PARTNERS = [
   { name: "House of God Church", note: "Adopted Room 10", logo: "" }
 ];
 const EVENT_PHOTOS = [];
+const COUNTDOWN_TO = "2027-01-01T00:00:00-05:00";
+const HAPPY_UNTIL = "2027-01-15";
+const SHOUT_TAG = "Sponsor shout-out";
 
 const SEASONS = {
   newyear: { fx: "fireworks", eye: "Rose of Sharon's", year: "2027", title: "Giving Kickoff", sky: ["#fbeedd", "#fbe3cf", "#f8d7bf"], ink: "#0e4a2e", ink2: "#175a3e", eyeC: "#a5620c", welcome: "Welcome to 2027" },
@@ -684,8 +719,15 @@ function renderAdopt() {
   const ri = $("#roomItems"); if (room) ri.href = "?room=" + room.no; else { ri.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Adopt a Room item list") + "&body=" + encodeURIComponent("Hello, I would like to purchase items for a room that needs support. Please send me the list of items still needed. Thank you!") }
 }
 
+function renderShouts(all) {
+  const s = all.filter(m => m.to === SHOUT_TAG).slice(0, 9);
+  if (!s.length) return;
+  $("#shoutGrid").innerHTML = s.map(m => `<div class="shoutCard"><p>${esc(m.msg)}</p><b>— ${esc(m.from || "A proud sponsor")}</b></div>`).join("");
+}
 function renderWall(w) {
-  const list = (w && w.messages) || [];
+  const all = (w && w.messages) || [];
+  renderShouts(all);
+  const list = all.filter(m => m.to !== SHOUT_TAG);
   hopeCount = (w && w.count != null) ? Number(w.count) || 0 : list.length;
   $("#gMsg").textContent = hopeCount; $("#gMsgBar").style.width = Math.min(100, hopeCount / 365 * 100) + "%";
   $("#wallLine").textContent = list.length ? `${list.length} message${list.length === 1 ? "" : "s"} of hope and counting ♡` : "Be the first to leave a message! ♡";
@@ -702,6 +744,25 @@ $("#msgBtn").onclick = () => {
   busy(btn, true, "Sending…");
   run("sendMessage", { from: $("#msgFrom").value, to: to, message: text }).then(() => { busy(btn, false); $("#msgText").value = ""; $("#msgConfirm").innerHTML = `<div class="confirm"><b>Thank you!</b> Your gift of hope is on its way. We'll share it with our residents, and it will appear on the Wall of Hope once we've read it.</div>` }).catch(() => busy(btn, false));
 };
+$("#shoutOpen").onclick = () => { const f = $("#shoutForm"); f.classList.toggle("hidden"); if (!f.classList.contains("hidden")) $("#shOrg").focus() };
+$("#shBtn").onclick = () => {
+  const btn = $("#shBtn"), org = $("#shOrg").value.trim(), who = $("#shName").value.trim(), msg = $("#shMsg").value.trim();
+  if (!org || !msg) { toast("Please add your business or group and a short note", true); return }
+  busy(btn, true, "Sending…");
+  run("sendMessage", { from: who ? who + ", " + org : org, to: SHOUT_TAG, message: msg }).then(() => { busy(btn, false); $("#shMsg").value = ""; $("#shDone").innerHTML = `<div class="confirm"><b>Thank you, ${esc(org)}!</b> Your shout-out will appear here once we've read it.</div>` }).catch(() => busy(btn, false));
+};
+(function countdown() {
+  const end = new Date(COUNTDOWN_TO).getTime(), stop = new Date(HAPPY_UNTIL + "T23:59:59").getTime(), pad = v => String(v).padStart(2, "0");
+  function tick() {
+    const now = Date.now(), left = end - now;
+    if (left <= 0) { $("#count").classList.add("hidden"); $("#countCap").classList.add("hidden"); $("#happy").classList.toggle("hidden", now > stop); return false }
+    $("#count").classList.remove("hidden"); $("#countCap").classList.remove("hidden");
+    const s = Math.floor(left / 1000);
+    $("#cD").textContent = Math.floor(s / 86400); $("#cH").textContent = pad(Math.floor(s % 86400 / 3600)); $("#cM").textContent = pad(Math.floor(s % 3600 / 60)); $("#cS").textContent = pad(s % 60);
+    return true;
+  }
+  if (CUR === "newyear" && tick()) { const iv = setInterval(() => { if (!tick()) clearInterval(iv) }, 1000) }
+})();
 $("#adRoom").onchange = () => { adAmt = 0; renderAdopt() };
 $("#adCustom").oninput = renderAdopt;
 $$("[data-pre]").forEach(a => a.addEventListener("click", () => { if (!P) return; adAmt = +a.dataset.pre; $("#adRoom").value = "0"; renderAdopt() }));
