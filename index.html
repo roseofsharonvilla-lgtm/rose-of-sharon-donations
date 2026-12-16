@@ -556,6 +556,7 @@ footer b{color:#fff}
 <h3>Request a pickup</h3>
 <div class="formBox" style="margin-top:12px">
 <div class="row"><label class="field"><span>Name</span><input id="puName" type="text"></label><label class="field"><span>Phone</span><input id="puPhone" type="tel"></label></div>
+<label class="field"><span>Email (for your reminder)</span><input id="puEmail" type="email" placeholder="you@email.com"></label>
 <label class="field"><span>Pickup address</span><input id="puAddr" type="text"></label>
 <div class="row"><label class="field"><span>Best day</span><input id="puDate" type="date"></label><label class="field"><span>Time window</span><select id="puTime"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label></div>
 <label class="field"><span>What are you donating?</span><input id="puWhat" type="text" placeholder="Example: 2 boxes of socks and lotion"></label>
@@ -806,8 +807,8 @@ $("#adBtn").onclick = () => {
 $("#pledgeBtn").onclick = () => { const btn = $("#pledgeBtn"), q = +$("#pledgeQty").value || 1, it = $("#pledgeItem").value; busy(btn, true);
   run("submitPledge", { item: it, qty: q, name: $("#pledgeName").value }).then(d => { busy(btn, false); P = d; toast(`Thank you! ${q} ${it.toLowerCase()} on the way`); renderPublic() }).catch(() => busy(btn, false)) };
 $("#puBtn").onclick = () => { const btn = $("#puBtn"); busy(btn, true, "Sending…");
-  run("requestPickup", { name: $("#puName").value, phone: $("#puPhone").value, address: $("#puAddr").value, day: $("#puDate").value, time: $("#puTime").value, items: $("#puWhat").value })
-    .then(() => { busy(btn, false); $("#puConfirm").innerHTML = `<div class="confirm">Got it, ${esc($("#puName").value)}. We'll call you to confirm your pickup.</div>`; ["puName", "puPhone", "puAddr", "puDate", "puWhat"].forEach(id => $("#" + id).value = "") }).catch(() => busy(btn, false)) };
+  run("requestPickup", { name: $("#puName").value, phone: $("#puPhone").value, email: $("#puEmail").value, address: $("#puAddr").value, day: $("#puDate").value, time: $("#puTime").value, items: $("#puWhat").value })
+    .then(() => { busy(btn, false); $("#puConfirm").innerHTML = `<div class="confirm">Got it, ${esc($("#puName").value)}. We'll call you to confirm your pickup and email you a reminder before we come.</div>`; ["puName", "puPhone", "puEmail", "puAddr", "puDate", "puWhat"].forEach(id => $("#" + id).value = "") }).catch(() => busy(btn, false)) };
 loadPublic();
 
 (function () {
