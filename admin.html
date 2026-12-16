@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Giving & Rewards Command Center · Rose of Sharon's</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f3d2a;color:#f6f1e2;font-family:Georgia,serif;text-align:center}
+.box{padding:24px}
+.ring{width:46px;height:46px;margin:0 auto 18px;border-radius:50%;border:4px solid rgba(246,241,226,.25);border-top-color:#d8ac52;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font-weight:400;font-size:26px;margin:0 0 6px}
+p{margin:0;color:#d9dccd}
+button{margin-top:18px;padding:12px 22px;border-radius:999px;border:0;background:#d8ac52;color:#1a1a1a;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="box" id="box"><div class="ring"></div><h1>Rose of Sharon's Command Center</h1><p>Loading your giving dashboard…</p></div>
+<script>
+var API = "https://script.google.com/macros/s/AKfycby48XCTC2w20j_-O86s6IbFBfy-zRVEnM3So05bsrM46CtHERSIEvBD658MwUnzFQM/exec";
+function shim() {
+  function post(fn, args) {
+    return fetch(API, { method: "POST", body: JSON.stringify({ fn: fn, args: args || [] }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (!d || !d.ok) throw new Error((d && d.error) || "Something went wrong. Please try again."); return d.data; });
+  }
+  function runner(ok, fail) {
+    return new Proxy({}, {
+      get: function (_, k) {
+        if (k === "withSuccessHandler") return function (f) { return runner(f, fail); };
+        if (k === "withFailureHandler") return function (f) { return runner(ok, f); };
+        if (k === "withUserObject") return function () { return runner(ok, fail); };
+        return function () {
+          var a = Array.prototype.slice.call(arguments);
+          post(k, a).then(function (d) { if (ok) ok(d); }).catch(function (e) { if (fail) fail(e); });
+        };
+      }
+    });
+  }
+  window.google = { script: { run: runner(null, null), host: { close: function () {}, setHeight: function () {}, setWidth: function () {} } } };
+}
+function fail() {
+  document.getElementById("box").innerHTML = '<h1>We couldn\'t load the Command Center</h1><p>Check your internet connection and try again.</p><button onclick="location.reload()">Try again</button>';
+}
+fetch(API, { method: "POST", body: JSON.stringify({ fn: "adminPage", args: [] }) })
+  .then(function (r) { return r.json(); })
+  .then(function (d) {
+    if (!d || !d.ok || !d.data) throw new Error("load");
+    var boot = "<script>var API=" + JSON.stringify(API) + ";(" + shim.toString() + ")();<\/script>";
+    var html = String(d.data).replace(/<base[^>]*>/i, "");
+    html = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, function (m) { return m + boot; }) : boot + html;
+    document.open(); document.write(html); document.close();
+  })
+  .catch(fail);
+</script>
+</body>
+</html>
